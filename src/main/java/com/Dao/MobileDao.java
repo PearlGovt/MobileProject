@@ -11,11 +11,6 @@ public class MobileDao {
 	@Autowired
 	MobileRepository mr;
 
-	public String PostAll(List<EntityClass> a) {
-		mr.saveAll(a);
-		return "Saved Successfully";
-	}
-
 	public List<EntityClass> getpost() {
 		return mr.findAll();
 	}
@@ -40,22 +35,13 @@ public class MobileDao {
 
 	}
 
-	public String sets(int a, EntityClass e) {
-		EntityClass f = mr.findById(a).get();
-		f.setBrand(e.getBrand());
-		mr.save(f);
-		return "Updated successfully";
+	public String postval(EntityClass a) {
+		mr.save(a);
+		return "Saved Success";
 	}
 
-	public int maxprice() {
-		return mr.maxprice();
+	public List<EntityClass> getbrand(String brand) {
+		return mr.findByBrand(brand);
 	}
 
-	public List<EntityClass> getval(int a, int b) {
-		return mr.getval(a, b);
-	}
-
-	public List<EntityClass> getstr(String a) {
-		return mr.getstr(a);
-	}
 }

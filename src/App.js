@@ -1,23 +1,22 @@
 import logo from './logo.svg';
 import './App.css';
+import List from './Components/list';
+import Post from './Components/post';
+import Update from './Components/update';
+import View from './Components/view';
+import { Routes,Route} from 'react-router-dom';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+     <div>
+      <h1>MOBILE SHOP</h1>
+      <Routes>
+        <Route path='/' element={<List/>}/>
+        <Route path='/post' element={<Post/>}/>
+        <Route path='/update/:id' element={<Update/>}/>
+        <Route path='/view/:id' element={<View/>}/>
+      </Routes>
+      <h2>THANK YOU</h2>
     </div>
   );
 }
